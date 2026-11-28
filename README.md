@@ -5,7 +5,7 @@
 ## Status
 
 Semana 0 concluída: preparação do repositório e do ambiente.
-Semana 1 em andamento: script de carga + arquivo(s) `.sql` com as consultas comentadas.
+Semana 1 em andamento: script de carga concluído; próximas etapas são as consultas SQL.
 
 ## Perguntas do projeto
 
@@ -49,9 +49,16 @@ analise-precos-combustiveis/
    conda env create -f environment.yml
    conda activate analise-precos-combustiveis
    ```
-3. Criar as pastas `data/raw` e `data/db`
-4. Baixar os CSV da ANP para `data/raw/` (em breve).
-5. Rodar o script de carga para criar o banco em `data/db/` python src/carga.py.
+3. Criar a pasta `data/raw`.
+4. Baixar os dados na página [Série Histórica de Preços de Combustíveis e de GLP](https://www.gov.br/anp/pt-br/centrais-de-conteudo/dados-abertos/serie-historica-de-precos-de-combustiveis), da ANP:
+   - na seção **Dados semanais agrupados por semestre**, em **Combustíveis automotivos**, baixar os arquivos do 1º semestre de 2022 ao 1º semestre de 2026 (9 semestres);
+   - se vierem compactados (`.zip`), extrair;
+   - colocar os arquivos `.csv` em `data/raw/` (podem ficar em subpastas).
+5. Na raiz do projeto, rodar o script de carga:
+   ```bash
+   python src/carga.py
+   ```
+   Ele cria o banco em `data/db/`, recria a tabela bruta e confere a quantidade de linhas. **Atenção:** a cada execução, a tabela `precos_brutos` é apagada e carregada de novo.
 6. Executar os notebooks em `notebooks/` (em breve).
 
 ## Tecnologias
