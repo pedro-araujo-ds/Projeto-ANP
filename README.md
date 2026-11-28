@@ -51,7 +51,7 @@ analise-precos-combustiveis/
    ```
 3. Criar as pastas `data/raw` e `data/db`
 4. Baixar os CSV da ANP para `data/raw/` (em breve).
-5. Rodar o script de carga para criar o banco em `data/db/` (em breve).
+5. Rodar o script de carga para criar o banco em `data/db/` python src/carga.py.
 6. Executar os notebooks em `notebooks/` (em breve).
 
 ## Tecnologias
