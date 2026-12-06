@@ -6,13 +6,13 @@ import sqlite3
 RAIZ = Path(__file__).resolve().parent.parent
 PASTA_CSV = RAIZ / "data" / "raw" 
 CAMINHO_BANCO = RAIZ / "data" / "db" / "combustiveis.db"
-CAMINHO_SQL = RAIZ / "sql" / "01_cria_tabela_bruta.sql"
+CAMINHO_SQL = RAIZ / "sql" / "00_cria_tabela_bruta.sql"
 
 
 def conta_linhas(caminho):
     with open(caminho, encoding='utf-8-sig', newline="") as f:
         leitor = csv.reader(f, delimiter=";")
-        next(leitor)  # Pular cabeçalho
+        next(leitor)
         quantidade = 0
         for linha in leitor:
             quantidade += 1
